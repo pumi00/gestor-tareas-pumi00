@@ -1,0 +1,402 @@
+/* ---------------------RESET BÁSICO--------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+/* ---------------------DASHBOARD--------------------- */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    height: 100vh;
+}
+
+.dashboard.full-calendar {
+    grid-template-columns: 1fr;
+}
+
+/* ---------------------WEEKLY PLANNER--------------------- */
+
+.calendar {
+    padding: 16px;
+    overflow: auto;
+}
+
+.calendar-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-header,
+.calendar-row {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+}
+
+.calendar-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+    border-bottom: 2px solid #ddd;
+}
+
+.calendar-header div {
+    padding: 8px;
+    font-weight: bold;
+    text-align: center;
+    border-left: 1px solid #eee;
+}
+
+.calendar-day-header {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 6px;
+    transition: 0.2s;
+}
+
+.calendar-day-header:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.calendar-day-header.active-day {
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 6px;
+}
+
+.hour-cell {
+    padding: 8px;
+    font-size: 12px;
+    color: #666;
+    border-bottom: 1px solid #eee;
+}
+
+.day-cell {
+    border-left: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    height: 80px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.day-cell:hover {
+    background: #eaf2ff;
+}
+
+.today-column {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+/* ---------------------TASKS EN CALENDARIO--------------------- */
+
+.task-card {
+    background: #3b82f6;
+    color: white;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 13px;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-card button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.task-subject {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+/* ---------------------DAY TASK LIST--------------------- */
+
+.day-task-list {
+    margin-left: 18px;
+    margin-bottom: 14px;
+    border-left: 2px solid #ddd;
+    padding-left: 10px;
+}
+
+.day-task-row {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    padding: 4px 0;
+    color: #333;
+}
+
+.day-task-row span {
+    font-weight: 600;
+    min-width: 48px;
+}
+
+.clear-day-btn {
+    margin-left: auto;
+    background: rgba(0, 0, 0, 0.06);
+    border: none;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.clear-day-btn:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.clear-day-btn:active {
+    transform: scale(0.95);
+}
+
+/* ---------------------SUBJECTS PANEL--------------------- */
+
+.subjects {
+    padding: 16px;
+    border-left: 2px solid #ddd;
+    background: white;
+    overflow: auto;
+}
+
+.subjects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    gap: 14px;
+}
+
+.subject-title {
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.add-subject-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.add-subject-btn:hover {
+    background: #2563eb;
+}
+
+.add-subject-btn:active {
+    transform: scale(0.97);
+}
+
+/* ---------------------SUBJECT CARD--------------------- */
+
+.subject-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fafafa;
+}
+
+.subject-card h3 {
+    margin-bottom: 4px;
+}
+
+.subject-type {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.subject-card button {
+    margin-top: 8px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---------------------FILE UPLOAD--------------------- */
+
+.upload-file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.18s ease;
+    margin: 10px 0 12px;
+}
+
+.upload-file-btn:hover {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+/* ---------------------FILES LIST--------------------- */
+
+.files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: white;
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.file-card {
+    font-size: 13px;
+    color: #1d4ed8;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+}
+
+.file-card:hover {
+    text-decoration: underline;
+}
+
+.delete-file-btn {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    color: #999;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.delete-file-btn:hover {
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+/* ---------------------MODAL--------------------- */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal h3 {
+    margin-bottom: 12px;
+}
+
+.modal input,
+.modal select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.modal button {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.modal button:first-of-type {
+    background: #3b82f6;
+    color: white;
+}
+
+.modal button:last-of-type {
+    background: #e5e7eb;
+}
+
+/* ---------------------HAMBURGER--------------------- */
+
+.hamburger {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.hamburger:hover {
+    background: #e5e7eb;
+}
