@@ -6,14 +6,14 @@ interface Props {
 }
 
 export default function AddSubjectForm({ onAdd, onClose }: Props) {
-    const [nombre, setNombre] = useState("");
+    const [name, setName] = useState("");
     const [color, setColor] = useState("#007bff");
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!nombre.trim()) return;
+        if (!name.trim()) return;
 
-        onAdd(nombre, color);
+        onAdd(name, color);
         onClose();
     };
 
@@ -25,9 +25,9 @@ export default function AddSubjectForm({ onAdd, onClose }: Props) {
                 <div className="subject-form-row">
                     <input
                         type="text"
-                        placeholder="Name task"
-                        value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
+                        placeholder="Task name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         className="subject-name-input"
                     />
 

@@ -26,6 +26,7 @@ export default function AddTaskModal({
     onAdd,
     onClose,
 }: AddTaskModalProps) {
+    /* --------- STATES --------- */
     const [title, setTitle] = useState("");
     const [subjectId, setSubjectId] = useState<number>(
         subjects[0]?.id ?? 0
@@ -33,7 +34,7 @@ export default function AddTaskModal({
 
     const handleSubmit = () => {
         if (!subjectId) {
-            alert("Choose task");
+            alert("Please select a task");
             return;
         }
         onAdd({

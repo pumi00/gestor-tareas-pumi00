@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import TaskCard from "./TaskCard";
 import SubjectCard from "./SubjectCard";
-import AddSubjectForm from "./AddSubjectForm";
+import AddSubjectForm from "./AddTaskForm";
 import AddTaskModal from "./AddTaskModal";
 import { SubjectFile } from "./types";
 
@@ -223,11 +223,11 @@ export default function Dashboard() {
                     className="clear-day-btn"
                     onClick={() => setSelectedDay(null)}
                   >
-                    Ver todo
+                    Show all tasks
                   </button>
                 </>
               ) : (
-                "Mis asignaturas"
+                "My Tasks"
               )}
             </div>
 

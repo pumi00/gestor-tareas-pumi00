@@ -39,7 +39,7 @@ export default function SubjectCard({
             <div className="subject-type">{subject.type}</div>
 
             <label className="upload-file-btn">
-                Añadir archivo
+                Add file
                 <input
                     type="file"
                     hidden
@@ -83,7 +83,7 @@ export default function SubjectCard({
             </div>
 
             <button onClick={() => onDelete(subject.id)}>
-                Eliminar
+                Delete
             </button>
         </div>
     );

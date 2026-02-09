@@ -5,7 +5,7 @@ export default function Home() {
     return (
     <>
         <Head>
-            <title>Gestor de Asignaturas</title>
+            <title>Task manager</title>
         </Head>
     <main className="min-h-screen bg-gray-50 p-8">
         <Dashboard />
