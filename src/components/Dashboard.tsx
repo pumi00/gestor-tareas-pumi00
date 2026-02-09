@@ -7,7 +7,7 @@ import { SubjectFile } from "./types";
 
 import { loadSubjects, loadTasks } from "../pages/api/storage";
 
-/* ========= TIPOS ========= */
+/* ----------------==== TIPOS ----------------==== */
 
 export interface Task {
   id: number;
@@ -26,7 +26,7 @@ export interface Subject {
   files: SubjectFile[];
 }
 
-/* ========= CONSTANTES ========= */
+/* ----------------==== CONSTANTES ----------------==== */
 
 const days = [
   "Monday",
@@ -69,7 +69,7 @@ export default function Dashboard() {
     setSelectedDay(todayName);
   }, []);
 
-  /* ===== SUBJECTS ===== */
+  /* ---------------- SUBJECTS ---------------- */
 
   const addSubject = (name: string, color: string) => {
     setSubjects((prev) => [
@@ -108,7 +108,7 @@ export default function Dashboard() {
     );
   };
 
-  /* ===== TASKS ===== */
+  /* ---------------- TASKS ---------------- */
 
   const addTask = (data: Omit<Task, "id">) => {
     setTasks((prev) => [
@@ -125,7 +125,7 @@ export default function Dashboard() {
     setTasks((prev) => prev.filter((t) => t.id !== id));
   };
 
-  /* ===== FILTRAR POR DÍA ===== */
+  /* ---------------- FILTRAR POR DÍA ---------------- */
 
   const tasksOfDay = selectedDay
     ? tasks.filter((t) => t.day === selectedDay).sort((a, b) => a.hour - b.hour)

@@ -1,4 +1,4 @@
-/* ========= TYPES ========= */
+/* -------- TYPES -------- */
 
 export interface Subject {
     id: number;
@@ -16,13 +16,10 @@ export interface Task {
     hour: number;
     description: string;
 }
-
-/* ========= CONSTANTS ========= */
-
 const SUBJECTS_KEY = "subjects";
 const TASKS_KEY = "tasks";
 
-/* ========= SUBJECTS ========= */
+/* -------- SUBJECTS -------- */
 
 export const loadSubjects = (): Subject[] => {
     // evita error en SSR (Next.js)
@@ -38,7 +35,7 @@ export const saveSubjects = (subjects: Subject[]) => {
     localStorage.setItem(SUBJECTS_KEY, JSON.stringify(subjects));
 };
 
-/* ========= TASKS ========= */
+/* -------- TASKS -------- */
 
 export const loadTasks = (): Task[] => {
     if (typeof window === "undefined") return [];

@@ -5,7 +5,7 @@ interface Props {
     onClose: () => void;
 }
 
-export default function AddSubjectForm({ onAdd, onClose }: Props) {
+export default function AddTaskForm({ onAdd, onClose }: Props) {
     const [name, setName] = useState("");
     const [color, setColor] = useState("#007bff");
 
